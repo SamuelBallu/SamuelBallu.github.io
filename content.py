@@ -28,7 +28,7 @@ METRICS = [
     ("Airbus AI projects", "Top 5", "Airbus picked the LLM assistant I started alone as one of its top 5 AI projects to accelerate."),
     ("Team I coordinate", "5", "I run the sprints and stand-ups and write the client reports."),
     ("Managers on my app", "20+", "They use the assembly-line app I built alone, more than 10 of them every day."),
-    ("Calls for tender", "4", "Answered with the sales team, with demos to clients."),
+    ("Calls for tender", "Several", "Answered with the sales team, with demos to clients."),
 ]
 
 ABOUT = [
@@ -61,10 +61,11 @@ JOBS = [
             "Started an LLM assistant for ground tests alone. Airbus selected it among its top 5 AI projects to accelerate.",
             "Coordinate its team of 5: run sprints and stand-ups, track progress and each member’s needs, write client reports.",
             "Lead client meetings in English with the assembly line in Germany, at least twice a week, and report to Airbus’s internal AI program.",
-            "Built the assistant’s interface in Streamlit, then Dash, and contributed to its skills and single sign-on.",
+            "Client relationship: gather needs, choose the technical solution and the right people, calculate ROI with the client.",
+            "Built the assistant’s interface in Streamlit, then Dash, and contributed to its skills.",
             "Built alone a statistical app tracking aircraft through assembly stations, in production with 20+ managers (10+ daily).",
             "Analyzed click data from an internal Airbus app. The findings led to its redesign.",
-            "Pre-sales: answered 4 calls for tender with the sales team, studying the required technologies, and demo the project during these bids, internally and directly to clients.",
+            "Pre-sales: answered several calls for tender with the sales team, studying the required technologies, and demo the project during these bids, internally and directly to clients.",
         ],
     },
     {
