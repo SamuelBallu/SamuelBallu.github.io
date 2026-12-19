@@ -13,6 +13,9 @@ visitor's browser by [stlite](https://github.com/whitphx/stlite).
 - `assets/`: the portrait, the project pictures and the CV.
 - `build.py`: writes `index.html`, the file GitHub Pages serves.
 - `Projet/`: reports of my earlier projects, linked from the page.
+- `wheels/`: two packages Streamlit needs and Pyodide does not ship (itsdangerous,
+  python-multipart). The page installs them from this site, so it does not depend
+  on pypi.org, which company networks often block.
 
 ## Run it locally
 

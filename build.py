@@ -21,6 +21,12 @@ ROOT = Path(__file__).parent
 STLITE = "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.2/build"
 ENTRYPOINT = "streamlit_app.py"
 
+# Streamlit needs two packages that Pyodide does not ship (itsdangerous and
+# python-multipart). Left alone, stlite downloads them from pypi.org on every
+# visit, and company networks that block PyPI then show "Error during booting
+# up". Their wheels live in wheels/ and are installed from this site instead.
+WHEELS = ROOT / "wheels"
+
 PAGE = Template(
     """\
 <!doctype html>
@@ -40,7 +46,10 @@ PAGE = Template(
     <div id="root"></div>
     <script type="module">
       import { mount } from "$stlite/stlite.js";
-      mount($options, document.getElementById("root"));
+      const options = $options;
+      // Python installs packages from absolute addresses only.
+      options.requirements = options.requirements.map((path) => new URL(path, location.href).href);
+      mount(options, document.getElementById("root"));
     </script>
   </body>
 </html>
@@ -70,7 +79,12 @@ def mounted_files() -> dict:
 
 
 def main() -> None:
-    options = {"entrypoint": ENTRYPOINT, "files": mounted_files()}
+    options = {
+        "entrypoint": ENTRYPOINT,
+        "files": mounted_files(),
+        # A wheel's name already carries its version, and Python reads that name from the address.
+        "requirements": [f"./wheels/{wheel.name}" for wheel in sorted(WHEELS.glob("*.whl"))],
+    }
     page = PAGE.substitute(
         title=c.PAGE_TITLE,
         description=f"{c.ROLE} {c.SEEKING}",
@@ -79,7 +93,7 @@ def main() -> None:
         options=json.dumps(options, indent=2).replace("\n", "\n      "),
     )
     (ROOT / "index.html").write_text(page, encoding="utf-8")
-    print(f"index.html written, {len(options['files'])} files mounted")
+    print(f"index.html written, {len(options['files'])} files mounted, {len(options['requirements'])} wheels")
 
 
 if __name__ == "__main__":

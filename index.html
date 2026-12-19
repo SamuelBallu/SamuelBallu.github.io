@@ -15,7 +15,7 @@
     <div id="root"></div>
     <script type="module">
       import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.2/build/stlite.js";
-      mount({
+      const options = {
         "entrypoint": "streamlit_app.py",
         "files": {
           "streamlit_app.py": {
@@ -42,8 +42,15 @@
           "assets/project_cave.png": {
             "url": "./assets/project_cave.png?v=3a1b8ec0"
           }
-        }
-      }, document.getElementById("root"));
+        },
+        "requirements": [
+          "./wheels/itsdangerous-2.2.0-py3-none-any.whl",
+          "./wheels/python_multipart-0.0.37-py3-none-any.whl"
+        ]
+      };
+      // Python installs packages from absolute addresses only.
+      options.requirements = options.requirements.map((path) => new URL(path, location.href).href);
+      mount(options, document.getElementById("root"));
     </script>
   </body>
 </html>
